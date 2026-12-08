@@ -8,6 +8,7 @@ public class NightVisionController : MonoBehaviour
     [SerializeField] private ScriptableRendererFeature nightVisionFeature;
     [SerializeField] private GameObject normalKey;
     [SerializeField] private GameObject nightVisionKey;
+    [SerializeField] private ExitDoor exitDoor;
 
     [Header("åÆÇÃéÊìæèÛãµUI")]
     [SerializeField] private TMP_Text normalKeyText;
@@ -57,6 +58,16 @@ public class NightVisionController : MonoBehaviour
 
         UpdateKeyVisibility();
         UpdateKeyUI();
+
+        if (HasAllKeys())
+        {
+            exitDoor.OpenDoor();
+        }
+    }
+
+    public bool HasAllKeys()
+    {
+        return hasNormalKey && hasNightVisionKey;
     }
 
     private void UpdateKeyUI()

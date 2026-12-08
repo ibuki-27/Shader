@@ -6,8 +6,14 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
+    path: Assets/Scenes/TitleScene.unity
+    guid: 1041b57fb032dea448c7dd0cedf0286c
+  - enabled: 1
+    path: Assets/TirgamesAssets/Factory/Scenes/FactoryNight.unity
+    guid: 88b57fe4c076c5149bffb0a257a20ee1
+  - enabled: 1
+    path: Assets/Scenes/GoalScene.unity
+    guid: d87e6f58ca976a04b96bbf16a5b54e58
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
