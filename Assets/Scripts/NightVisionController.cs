@@ -1,12 +1,17 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal;
+using TMPro;
 
 public class NightVisionController : MonoBehaviour
 {
     [SerializeField] private ScriptableRendererFeature nightVisionFeature;
     [SerializeField] private GameObject normalKey;
     [SerializeField] private GameObject nightVisionKey;
+
+    [Header("åÆÇÃéÊìæèÛãµUI")]
+    [SerializeField] private TMP_Text normalKeyText;
+    [SerializeField] private TMP_Text nightVisionKeyText;
 
     private bool isNightVision = false;
     private bool hasNormalKey = false;
@@ -17,6 +22,7 @@ public class NightVisionController : MonoBehaviour
         nightVisionFeature.SetActive(false);
 
         UpdateKeyVisibility();
+        UpdateKeyUI();
     }
 
     public void OnNightVision(InputValue value)
@@ -50,5 +56,13 @@ public class NightVisionController : MonoBehaviour
         }
 
         UpdateKeyVisibility();
+        UpdateKeyUI();
+    }
+
+    private void UpdateKeyUI()
+    {
+        normalKeyText.text = "NormalKey : " + (hasNormalKey ? 1 : 0) + "/1";
+
+        nightVisionKeyText.text = "NightVisionKey : " + (hasNightVisionKey ? 1 : 0) + "/1";
     }
 }
