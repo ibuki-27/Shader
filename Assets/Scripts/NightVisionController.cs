@@ -9,6 +9,8 @@ public class NightVisionController : MonoBehaviour
     [SerializeField] private GameObject nightVisionKey;
 
     private bool isNightVision = false;
+    private bool hasNormalKey = false;
+    private bool hasNightVisionKey = false;
 
     private void Awake()
     {
@@ -30,7 +32,23 @@ public class NightVisionController : MonoBehaviour
 
     private void UpdateKeyVisibility()
     {
-        normalKey.SetActive(!isNightVision);
-        nightVisionKey.SetActive(isNightVision);
+        normalKey.SetActive(!isNightVision && !hasNormalKey);
+        nightVisionKey.SetActive(isNightVision && !hasNightVisionKey);
+    }
+
+    public void CollectKey(bool isNightVisionKey)
+    {
+        if (isNightVisionKey)
+        {
+            hasNightVisionKey = true;
+            Debug.Log("暗視モードのカギを取得");
+        }
+        else
+        {
+            hasNormalKey = true;
+            Debug.Log("通常モードのカギを取得");
+        }
+
+        UpdateKeyVisibility();
     }
 }
